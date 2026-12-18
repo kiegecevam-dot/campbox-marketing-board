@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta charset="utf-8"><title>CampBox · Маркетинг</title>
+<!doctype html><html lang="ru"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta charset="utf-8"><title>Marketing CampBox</title>
 <style>
 @font-face {
   font-family: 'Manrope';
@@ -95,26 +95,40 @@ dialog{border:none;border-radius:20px;color:#060e2b;padding:24px;width:min(390px
 #goalRank i{background:#27b686}#goalRank,#pageRank{max-height:370px;overflow:auto;padding-right:10px}
 #ymFull select{background:#f2f5fa;font-size:13px}#ymFull details{margin-top:10px}summary{cursor:pointer;color:#1852ef}#ymFull h2{margin:0}#ymFull .line{gap:8px}
 #goalRank{padding:0;margin-bottom:12px}#goalRank th{position:sticky;top:0;background:#f2f3f5;z-index:1}#goalRank td,#goalRank th{padding:10px 7px}#goalRank td:first-child{width:60%;min-width:130px}#goalRank td:last-child{color:#1852ef}.goalBar{height:4px;background:#edf1f5;border-radius:6px;margin-top:7px}.goalBar i{display:block;height:100%;border-radius:6px}
-body{--rail:240px;padding-left:var(--rail);background:#f3f5f9}body.fold{--rail:68px}
+body{--rail:240px;padding-left:var(--rail);background:var(--gray)}body.fold{--rail:68px}
 main{padding:1px clamp(14px,2vw,32px) 36px;max-width:1700px}
 #rail{position:fixed;inset:0 auto 0 0;width:var(--rail);background:white;overflow:auto;border-right:1px solid #dfe5ef;padding:14px 10px;z-index:90;color:#19263c}
-#rail nav{display:block;margin:0}#rail button,#menuOpen{background:white;color:#61738e;font:600 13px Onest;display:flex;align-items:center;gap:13px;border:0;border-radius:10px;padding:0 15px;height:44px;width:100%;margin:2px 0;white-space:nowrap}
-#rail button:hover,#rail button.active{background:#e8f2ff;color:#087cff}
+#rail nav{display:block;margin:0}#rail button,#menuOpen{background:white;color:#61738e;font:500 14px Onest;display:flex;align-items:center;gap:13px;border:0;border-radius:10px;padding:0 15px;height:44px;width:100%;margin:2px 0;white-space:nowrap}
+#rail button:hover,#rail button.active{background:#edf2ff;color:var(--blue)}
 #rail svg{width:18px;height:18px;flex:none}
-#rail h3{margin:21px 10px 6px;font:700 10px Onest;color:#536783;letter-spacing:1px;text-transform:uppercase}
-.cbbrand{display:flex;align-items:center;gap:10px;font:700 14px Onest;margin:0 4px 28px;white-space:nowrap}
-.cbbrand strong{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#218aff,#695aff);color:white}
-.cbbrand small{display:block;font:400 11px Onest;color:#61738e}
+#rail h3{margin:21px 10px 6px;font:800 10px Manrope;color:#536783;letter-spacing:1px;text-transform:uppercase}
+.cbbrand{font:800 15px Manrope;letter-spacing:-.03em;display:flex;align-items:center;gap:10px;margin:0 9px 22px;overflow:hidden;white-space:nowrap}
 #rail #fold,#menuOpen{border:1px solid #dfe5ef;height:34px;justify-content:center;color:#19263c;font-size:12px}
 #menuOpen,#shade{display:none}#feedback:empty{display:none}
-@media(min-width:841px){.fold #rail span,.fold #rail h3{display:none}.fold #rail nav+nav{margin-top:16px;border-top:1px solid #eee}}
+@media(min-width:841px){.fold .cbbrand{margin:0 4px 22px}.fold .cbbrand img{width:32px}.fold #rail span,.fold #rail h3{display:none}.fold #rail nav+nav{margin-top:16px;border-top:1px solid #eee}}
 @media(max-width:840px){body{padding:0}#rail{display:none;width:240px}#menuOpen{display:flex;width:auto;margin-top:12px}.opened #rail,.opened #shade{display:block}.opened #shade{position:fixed;inset:0;background:#14244255;z-index:89}.opened{overflow:hidden}}
 </style>
-<div id="shade" onclick="closeRail()"></div><aside id="rail"><div class="cbbrand"><strong>CB</strong><span>CampBox Marketing<small>Маркетинг</small></span></div><button id="fold" onclick="foldRail()"></button><div id="links"></div></aside>
+<div id="shade" onclick="closeRail()"></div><aside id="rail"><div class="cbbrand"><img width="32" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEUAAABNCAAAAADVtfaYAAADv0lEQVR4nNXYa0gUQRwA8Ll85KPU8vXBtCyTSskskUJPCIuySCV7cFCSpH3RMHtBJRgpKRao+Sio6IEiWmQkXUUJPSkky4zikNJKrSxPRTmv1HViH6ezt7szc6sf8v9pb+bv73ZvZmfmrwaCKYgZYFopQ8bJK0OlEav2fSZlQXzcW8Mm+Z7px2bhFUOynfBl4bfVKr35PshNb2tRo4zUhIqf3f1kj81KY4L0N1xaOWyT0nnYTXYs1r+gV8YuLVIa0lmZHbRKLm5qLCgzUymmZTgFgJgGGoWJwyvAMbWV4olaZcZHHN4F/eQxYmqXk5ywJ0QFwt48TwLj/5OsQGhIccAqzk00CoQPo3GK6xs6BZrOz1evGM+mVQgz61umszplrIYdH61e+PhqgxrlZbyGS7Lb9ZFvGKkKsVXpynIZT/PKMfKNPTlzbVHMF8Tvckj1GN/xfoeGWmmIkaRutkyK+gg65VOKo8x9ux3s5Lv7gimU/kJ0pUYjoMLEJjDhRIW5hXv7YrvYoVpBUpoTMQYAIJek2AMwVFAygFc0gLzDFpFS4n6R7mUGAM14w/9cnTfpe+wB+Ivrd049hHmvEQX31LE5WrLBKcoRfEw3E0xScc/IxP4gkEZJyrYeFXEw9mQlPHsr1gAgCn3/IdRJM3wKJScwq/nidoSdRMgbIFGc9xqsDStFkyRMOebt8z8KyjGpIVbCaoTGlu0OmmRGXinjMgYHFBTf3D6+qfsEu5J6tMorJWzK/aDA/F4ZRaP7IDRcX8I1uLxWVgbZhT+sFlHCuL7Vd4XPzy07jGuTsvKD382Sxjfj0VUAgHml3LoHYXvG+G6HVVz4a7es7wJzc0nQ/i/8panYbyKbRgFg4cW//N/2dAuePhLNZhVyTdKWtukxd+HJr++GlC2Nauqjhk2pbZbrvlMxVxl1VZb5cnTRIHvBVGpzfquv1X4cXFsPwKv43R9sX6XQaErUeVznbmgyChirmjY1LJwSxW9yAoScks6VqarDxZtTAvV5MjsGpETs0/0t9XSr6LRewr56pDJAiEg9epZ6oBUro4dpDP9ik/hcZy4PRBVoPu1FMpxS2yd2Ekt8PeCEKBAakvFFybqn8ufdlxtRBcKHUcpG8JURpbP3SDW7aOvHP5vLA+SN2UeRGktaBxjzd5ahBXxHxsSRfiISkApLTpHGM0lREnpjFNqqwOFri1HDW7TZUSsQ/jo+x2I47rEqpekVCN/p+NOf9pFsN6UCYd1K9l8MQ/KdGurVxXTHFKe0iNAruPif1t1/qalS34YhJ/4AAAAASUVORK5CYII="><span>Marketing CampBox</span></div><button id="fold" onclick="foldRail()"></button><div id="links"></div></aside>
 <main><button id="menuOpen" onclick="document.body.classList.add('opened');$('fold').focus()">☰ Меню</button><span id="feedback" role="status"></span><div class="heading"><div class="name"><h1 id="title"></h1><span id="demo"></span></div><div class="filters">
 <select id="period"><option value="7">7 дней</option><option value="week">Эта неделя</option><option value="month" selected>Этот месяц</option><option value="quarter">Квартал</option><option value="year">Год</option><option value="custom">Свои даты</option></select>
 <input type="date" id="start" aria-label="Начало">—<input type="date" id="finish" aria-label="Конец"></div></div>
-<datalist id="channels"></datalist><dialog id="src15"><form id="form15"><h2>Новый источник лида</h2><label>Название<input id="name15" required maxlength="100" placeholder="Например, рекомендации"></label><p id="msg15" role="status"></p><div class="tools"><button type="button" id="cancel15">Отмена</button><button class="primary" id="add15">Добавить и выбрать</button></div></form></dialog><dialog id="entry"><form id="entryForm"><h2 id="entryTitle"></h2><div id="fields"></div><section hidden id="categoryArea"><button type="button" class="edit" id="catPlus">+ Своя категория</button><div hidden id="catBox"><input id="catName" aria-label="Новая категория" maxlength="100" placeholder="Название категории"><button type="button" class="active" id="catAdd">Добавить</button></div></section><p id="error" role="alert"></p><button type="button" onclick="document.getElementById('entry').close()">Отмена</button> <button id="submitRow" class="primary">Сохранить</button></form></dialog><dialog id="editor"><form id="pf"><h2>План на месяц</h2><label>Месяц<input id="pm" type="month" min="2000-01" max="2099-12" required></label><label>Все лиды<input type="number" id="pl" min="0" required></label><label>Из них квалы<input type="number" id="pq" min="0" required></label><p id="msg" role="status"></p><button type="button" onclick="document.getElementById('editor').close()">Отмена</button> <button class="active" id="save">Сохранить</button></form></dialog><div id="content"></div></main>
+<datalist id="channels"></datalist><dialog id="src15"><form id="form15"><h2>Новый источник лида</h2><label>Название<input id="name15" required maxlength="100" placeholder="Например, рекомендации"></label><p id="msg15" role="status"></p><div class="tools"><button type="button" id="cancel15">Отмена</button><button class="primary" id="add15">Добавить и выбрать</button></div></form></dialog><dialog id="entry"><form id="entryForm"><h2 id="entryTitle"></h2><div id="fields"></div><section hidden id="categoryArea"><button type="button" class="edit" id="catPlus">+ Своя категория</button><div hidden id="catBox"><input id="catName" aria-label="Новая категория" maxlength="100" placeholder="Название категории"><button type="button" class="active" id="catAdd">Добавить</button></div></section><p id="error" role="alert"></p><button type="button" onclick="document.getElementById('entry').close()">Отмена</button> <button id="submitRow" class="primary">Сохранить</button></form></dialog><section id="plans17" hidden>
+<style>
+#plans17 .tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}
+#plans17 article{margin:16px 0;padding:20px;border-radius:18px}
+#plans17 input,#plans17 select{background:#f3f5fa;max-width:100%;min-width:0}
+#plans17 label{display:grid;gap:6px;color:#51627a;font-size:13px}
+#plans17 .fields17{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+#plans17 h2{overflow-wrap:anywhere;margin-bottom:16px}
+#plans17 .stat17{display:flex;justify-content:space-between;margin:9px 0;color:#51627a;font-size:13px}
+#plans17 progress{width:100%;accent-color:var(--blue);height:9px}
+#plans17 [hidden]{display:none}
+</style>
+<div class="tools"><input type="month" aria-label="Месяц плана" id="pm" min="2000-01" max="2099-12"><button class="active" id="new17">+ Добавить категорию</button><span id="msg" role="status"></span></div>
+<article id="add17" hidden><form id="extra17"><h2 id="extraTitle">Новая категория</h2><div class="fields17"><label>Название<input id="cat17" maxlength="60" required></label><label>План<input type="number" step="any" min="0" id="goal17" required></label><label>Факт вручную<input type="number" step="any" min="0" id="fact17"></label></div><div class="tools"><button class="primary">Сохранить</button><button type="button" onclick="$('add17').hidden=true">Отмена</button></div></form></article>
+<article><form id="pf"><h2>Лиды</h2><div class="fields17"><label>План по лидам<input type="number" id="pl" min="0" required><span id="lf17"></span></label><label>Из них квалы<input type="number" id="pq" min="0" required><span id="qf17"></span></label></div><div class="tools"><button class="primary" id="save">Сохранить план</button><small>Факт из реестра по дате поступления лида</small></div></form></article>
+<div id="other17"></div><article><h2>Все месяцы</h2><div id="history17" class="tools"></div></article>
+</section><div id="content"></div></main>
 <style>
 .bars7{display:flex;gap:6px;height:155px;align-items:end;padding:0 12px}.bars7>div{flex:1;min-width:0;text-align:center;font-size:12px}.bars7 i{display:block;background:#547cfa;border-radius:5px 5px 0 0;margin:5px auto;width:100%;max-width:48px}.bars7 small{display:block;height:20px;font-size:11px}.flow7{display:flex;gap:12px;flex-wrap:wrap}.flow7 section{display:grid;align-content:start;padding:14px;background:#f4f7fe;border-radius:14px;flex:1;min-width:190px}.flow7 button{padding:8px 0}.subs{flex-wrap:wrap}#cp input[hidden]{display:none}#cp button[value=approve]{color:#007754;background:#d8f6ed}#pub{width:min(680px,94vw);max-height:90vh;overflow:auto}#cp label{display:grid;gap:5px;margin:10px 0;color:#536078;font-size:13px}#cp input,#cp select{min-width:0;width:100%;background:#f4f6fa;border:1px solid #e3e9f0;padding:10px;border-radius:10px}#cp h2{margin-top:12px}.cg,.ccal,.cr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}.ccal{grid-template-columns:repeat(7,minmax(98px,1fr));overflow:auto;gap:4px}.ccal>div{border-top:1px solid #edf0f7;min-height:68px}.ccal button,.cbitem{background:transparent;font-size:13px;white-space:normal;text-align:left;padding:6px;overflow-wrap:anywhere}.cd{width:100%;margin-bottom:3px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.cbitem{color:#1f50dd}.cr{grid-template-columns:90px 15% 1fr 18%;font-size:13px;align-items:center;padding:8px 0;border-bottom:1px solid #edf0f6}.cr b{overflow-wrap:anywhere}article{min-width:0;overflow-x:auto}@media(max-width:650px){.cr,.cg{grid-template-columns:1fr}}
 .scroll10{overflow:auto;margin-top:14px}.tree10{min-width:940px}.tree10 td:first-child{min-width:215px;max-width:330px;overflow-wrap:anywhere}.tree10 td,.tree10 th{padding:11px 9px}.cat10 td{background:#edf3ff;font-weight:700!important;color:#19294c}.topic10 button{background:none;color:#154be0;text-align:left;padding:3px 0 3px 14px;font-size:14px;white-space:normal}.topic10 button:before{content:'▸';margin-right:8px}.topic10 button[aria-expanded=true]:before{content:'▾'}.mat10 td:first-child{padding-left:36px}.mat10 button{padding-left:0}.tree10 tr[hidden]{display:none}#content:has(.subs [onclick^="ci="]) table :is(th,td):not(:first-child){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}#content:has(.subs [onclick^="ci="]) table :is(th,td):first-child{text-align:left}
@@ -130,7 +144,7 @@ main{padding:1px clamp(14px,2vw,32px) 36px;max-width:1700px}
 .group12 details{padding:10px 18px 14px}.group12 summary{cursor:pointer;color:#2456ce;font-size:13px}.item12{background:#f7f9fc;padding:12px;border-radius:10px;margin-top:10px}.item12 .row12{margin:8px 0 0;padding-bottom:0}.item12 button{padding-left:0}.group12{overflow-wrap:anywhere}
 @media(max-width:700px){.row12{grid-template-columns:1fr auto}.metrics12{grid-column:1/-1;grid-row:2}.lead12{grid-column:2;grid-row:1}.tot12{gap:14px}.row12 small{font-size:11px}}
 </style><dialog id="pub"><form id="cp"></form></dialog>
-<dialog id="connect" style="width:min(440px,92vw)"><div class="cbbrand"><strong>CB</strong>CampBox Marketing</div><h2 id="statusCB">Подключаем Google…</h2><p id="helpCB">Проверяем доступ к рабочему дашборду.</p><a href="https://script.google.com/macros/s/AKfycbwrEDBLgajpUnRCJZ4FEgT1PV7Mq5D6LGf6381ywwSmyig2Zg4elf8OVWNQ9KYq-u2abw/exec" target="_blank" rel="noopener noreferrer">Открыть в Google</a>　<button onclick="location.reload()">Повторить</button></dialog>
+<dialog id="connect" style="width:min(440px,92vw)"><div class="cbbrand">Marketing CampBox</div><h2 id="statusCB">Подключаем Google…</h2><p id="helpCB">Проверяем доступ к рабочему дашборду.</p><a href="https://script.google.com/macros/s/AKfycbwrEDBLgajpUnRCJZ4FEgT1PV7Mq5D6LGf6381ywwSmyig2Zg4elf8OVWNQ9KYq-u2abw/exec" target="_blank" rel="noopener noreferrer">Открыть в Google</a>　<button onclick="location.reload()">Повторить</button></dialog>
 <script>
 const modalCB=document.getElementById('connect')
 modalCB.oncancel=e=>e.preventDefault()
@@ -766,7 +780,7 @@ narrow.onchange=()=>{closeRail();renderRail()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeRail()});
 function visit(t,s){
  closeRail();
- if(t===-1)return editPlan();
+ if(t===-1&&!$('pm').value)$('pm').value=$('finish').value.slice(0,7);
  tab=t;if(t===2)trafficTab=s;if(t===5)ci=s;
  draw();window.scrollTo(0,0)
 }
@@ -785,6 +799,11 @@ function renderRail(){
  }).join('')+'</nav>').join('')
 }
 function draw(){
+ const planning=tab===-1;
+ document.querySelector('.filters').style.display=planning?'none':'';
+ $('plans17').hidden=!planning;
+ $('content').hidden=planning;
+ if(planning){$('title').textContent='План месяца';renderRail();if(!$('plans17').dataset.loaded)loadPlan();return}
  $('title').textContent=tab?tabs[tab]:'Маркетинг';
  renderRail();
  const a=$('start').value,b=$('finish').value,out=$('content');
@@ -924,32 +943,66 @@ function draw(){
 }
 $('period').onchange=preset;
 for(const id of ['start','finish']){$(id).max=today;$(id).onchange=()=>{$('period').value='custom';draw()}}
-function editPlan(){
- $('pm').value=$('finish').value.slice(0,7);
- loadPlan();
- $('editor').showModal();
+function editPlan(){visit(-1,0)}
+function meter17(f,g){
+ const has=g!==''&&g!=null&&Number(g)>0&&f!=null;
+ return '<span class="stat17"><span>Факт · '+(f==null?'—':num(f))+'</span><b>'+(has?pct(f,g):'—')+'</b></span><progress max="100" value="'+(has?Math.min(100,f/g*100):0)+'"></progress>'
 }
+function facts17(){
+ const rows=db.Лиды.filter(r=>r[0].slice(0,7)===$('pm').value&&r[0]<=today);
+ $('lf17').innerHTML=meter17(rows.length,$('pl').value);
+ $('qf17').innerHTML=meter17(rows.filter(r=>r[3]).length,$('pq').value);
+}
+$('pf').oninput=facts17;
 function loadPlan(){
- const p=db.Планы.find(r=>r[0].slice(0,7)===$('pm').value);
+ const m=$('pm').value;
+ if(!m||!$('pm').checkValidity()){$('pm').value=$('plans17').dataset.loaded||today.slice(0,7);return}
+ $('plans17').dataset.loaded=m;
+ $('add17').hidden=true;
+ const p=db.Планы.find(r=>r[0].slice(0,7)===m);
  $('pl').value=p?p[1]:'';
  $('pq').value=p?p[2]:'';
- $('msg').textContent='';
+ facts17();$('msg').textContent='';
+ const rows=db.extraPlans||[];
+ const names=[...new Set(rows.map(r=>r.name))];
+ $('other17').innerHTML=names.map((name,i)=>{
+ const r=rows.find(x=>x.m===m&&x.name===name);
+ return '<article><h2>'+esc(name)+'</h2>План · '+(r?num(r.goal):'—')+meter17(r?.fact,r?.goal)+'<div class="tools"><button class="active" onclick="extraEdit17('+i+')">'+(r?'Изменить':'Задать план')+'</button></div></article>'
+ }).join('');
+ const hist=$('history17');hist.replaceChildren();
+ for(const v of [...new Set([m,...db.Планы.map(r=>r[0].slice(0,7)),...rows.map(r=>r.m)])].sort().reverse()){
+ const b=document.createElement('button');b.textContent=new Date(v+'-01T12:00Z').toLocaleDateString('ru-RU',{month:'long',year:'numeric'});if(v===m)b.className='active';
+ b.onclick=()=>{$('pm').value=v;loadPlan();window.scrollTo(0,0)};hist.append(b)
+ }
 }
+function extraEdit17(i){
+ const rows=db.extraPlans||[],name=[...new Set(rows.map(r=>r.name))][i],r=rows.find(x=>x.name===name&&x.m===$('pm').value);
+ $('extraTitle').textContent=name?'План категории':'Новая категория';
+ $('cat17').value=name||'';$('cat17').readOnly=!!name;
+ $('goal17').value=r?.goal??'';$('fact17').value=r?.fact??'';
+ $('add17').hidden=false;$(name?'goal17':'cat17').focus()
+}
+$('new17').onclick=()=>extraEdit17(-1);
 $('pm').onchange=loadPlan;
-$('editor').oncancel=e=>{if($('save').disabled)e.preventDefault()};
+function busy17(v){$('plans17').querySelectorAll('input,button').forEach(x=>x.disabled=v);if(v)$('msg').textContent='Сохраняю…'}
+function error17(e){busy17(false);$('msg').textContent=e.message||'Ошибка сохранения'}
+function saved17(){busy17(false);loadPlan();$('msg').textContent='Сохранено';if(tab!==-1)draw()}
+$('extra17').onsubmit=e=>{
+ e.preventDefault();
+ const name=$('cat17').value.trim().split(' ').filter(Boolean).join(' ');
+ if(!name||(!$('cat17').readOnly&&['лиды','квалы','план по лидам',...(db.extraPlans||[]).map(r=>r.name.toLowerCase())].includes(name.toLowerCase())))return error17(Error('Укажите новое название категории'));
+ busy17(true);
+ try{google.script.run.withSuccessHandler(rows=>{db.extraPlans=rows;saved17()}).withFailureHandler(error17).saveExtraPlan($('pm').value,name,+$('goal17').value,$('fact17').value===''?null:+$('fact17').value)}catch(err){error17(err)}
+};
 $('pf').onsubmit=e=>{
  e.preventDefault();
  const m=$('pm').value,n=+$('pl').value,k=+$('pq').value;
- if(k>n){$('msg').textContent='Квалов больше, чем лидов';return}
- const busy=state=>Array.from($('pf').elements).forEach(el=>el.disabled=state);
- busy(true);$('msg').textContent='Сохраняю…';
+ if(k>n)return error17(Error('Квалов больше, чем лидов'));
+ busy17(true);
  const done=p=>{
- db.entries.Планы=db.entries.Планы.filter(r=>r.v[0].slice(0,7)!==m).concat([{v:p}]);sync();
- busy(false);$('editor').close();draw();
- $('saved').textContent='План на '+m.slice(5)+'.'+m.slice(0,4)+' сохранён';
+ db.entries.Планы=db.entries.Планы.filter(r=>r.v[0].slice(0,7)!==m).concat([{v:p}]);sync();saved17()
  };
- const fail=e=>{busy(false);$('msg').textContent=e.message||'Не удалось сохранить'};
- try{google.script.run.withSuccessHandler(done).withFailureHandler(fail).saveMonthlyPlan(m,n,k)}catch(e){fail(e)}
+ try{google.script.run.withSuccessHandler(done).withFailureHandler(error17).saveMonthlyPlan(m,n,k)}catch(err){error17(err)}
 };
 
 preset();
