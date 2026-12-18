@@ -123,6 +123,9 @@ main{padding:1px clamp(14px,2vw,32px) 36px;max-width:1700px}
 #plans17 .stat17{display:flex;justify-content:space-between;margin:9px 0;color:#51627a;font-size:13px}
 #plans17 progress{width:100%;accent-color:var(--blue);height:9px}
 #plans17 [hidden]{display:none}
+.reader18 #new17,.reader18 #save,.reader18 button[onclick*="openEntry"],.reader18 button[onclick*="extraEdit17"],.reader18 button[onclick*="csave"],.reader18 button[onclick="pubEdit()"]{display:none!important}
+.reader18 button[onclick*="pubEdit"]{pointer-events:none;color:inherit}
+#requests18 .tools{padding:10px 0;border-bottom:1px solid #eef0f4;flex-wrap:wrap}
 </style>
 <div class="tools"><input type="month" aria-label="Месяц плана" id="pm" min="2000-01" max="2099-12"><button class="active" id="new17">+ Добавить категорию</button><span id="msg" role="status"></span></div>
 <article id="add17" hidden><form id="extra17"><h2 id="extraTitle">Новая категория</h2><div class="fields17"><label>Название<input id="cat17" maxlength="60" required></label><label>План<input type="number" step="any" min="0" id="goal17" required></label><label>Факт вручную<input type="number" step="any" min="0" id="fact17"></label></div><div class="tools"><button class="primary">Сохранить</button><button type="button" onclick="$('add17').hidden=true">Отмена</button></div></form></article>
@@ -340,7 +343,7 @@ function loadVK(a,b,force=false){
   vkState.result=result;vkState.error=error;
   if($('start').value===a&&$('finish').value===b&&(tab===0||tab===2&&trafficTab!==1))draw();
  };
- try{google.script.run.withSuccessHandler(r=>finish(r,null)).withFailureHandler(e=>finish(null,e.message||'Ошибка ВК')).checkVKAds(a,b,force)}
+ try{google.script.run.withSuccessHandler(r=>finish(r,null)).withFailureHandler(e=>finish(null,e.message||'Ошибка ВК')).checkVKAds(a,b,force,window.ticket18||null)}
  catch(e){setTimeout(()=>finish(null,'Нет связи с Apps Script'),0)}
 }
 function updateVK(){loadVK($('start').value,$('finish').value,true);draw()}
@@ -443,7 +446,7 @@ function load14(a,b,force=false){
  Object.assign(state,{result,error,at:Date.now()});
  if((tab===0||tab===2&&trafficTab!==1)&&$('start').value===a&&$('finish').value===b)draw()
  }
- try{google.script.run.withSuccessHandler(r=>done(r)).withFailureHandler(e=>done(null,e.message||'Ошибка Директа')).checkDirect(a,b)}catch(e){done(null,e.message)}
+ try{google.script.run.withSuccessHandler(r=>done(r)).withFailureHandler(e=>done(null,e.message||'Ошибка Директа')).checkDirect(a,b,window.ticket18||null)}catch(e){done(null,e.message)}
 }
 function info14(full){
  const r=yd14.result;
@@ -469,7 +472,7 @@ function showYM(force=false){
   ymState={key,at:Date.now()};
   function ok(data){if(ymSerial===serial){ymState.data=data;paintYM(b)}}
   function fail(e){if(ymSerial===serial){ymState.error=e.message||'Не удалось обновить Метрику';paintYM(b)}}
-  try{google.script.run.withSuccessHandler(ok).withFailureHandler(fail).checkMetrika(a,b,force)}catch(e){fail(e)}
+  try{google.script.run.withSuccessHandler(ok).withFailureHandler(fail).checkMetrika(a,b,force,window.ticket18||null)}catch(e){fail(e)}
  }
  paintYM(b);
 }
@@ -602,7 +605,7 @@ function csave(old,x){
  });
  if(old===undefined)api.syncContentPlan();else api.savePublication(old,x)
 }
-function pubEdit(i=-1,kind=ci>=2&&ci<=6?ci:2,d=today,draft=null,channels={}){
+function pubEdit(i=-1,kind=ci>=2&&ci<=6?ci:2,d=today,draft=null,channels={}){if(viewer18)return;
  if(busyC){alert("Идёт обновление. Дождись загрузки плана.");return}
  const all=cdata(),old=all[i]||null,x=draft|| (old?{...old}:{kind,date:d,stage:'Запланировано',channel:places[kind][0]}),f=$('cp');
  if(x.yg&&!x.validated&&x.stage==='Опубликовано')x.stage='На проверке';
@@ -778,6 +781,73 @@ function foldRail(){
 }
 narrow.onchange=()=>{closeRail();renderRail()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeRail()});
+const viewer18=!!raw.viewer;
+if(viewer18){
+ document.body.classList.add('reader18');
+ const badge=document.createElement('button');badge.textContent='Только просмотр · Выйти';badge.className='active';badge.onclick=()=>{google.script.run.endViewer(window.ticket18);exit18()};document.querySelector('.heading').before(badge);
+ ['pl','pq'].forEach(id=>$(id).disabled=true)
+}
+function showAccess18(){
+ const out=$('content');
+ out.innerHTML='<article style="margin-top:22px"><h2>Наблюдатели</h2><p>Доступ ко всем разделам, включая реестр лидов, комментарии и расходы. Изменять данные и управлять доступом может только владелец.</p><form class="tools" id="invite18"><input type="email" required maxlength="180" id="email18" aria-label="Почта наблюдателя" placeholder="name@example.com"><button class="primary">Добавить наблюдателя</button></form><p id="notice18" role="status"></p><div id="list18"></div></article><article style="margin-top:16px"><h2>Вход для наблюдателей</h2><p>Передай ссылку человеку после добавления адреса. Код придёт по запросу при входе через Google.</p><div id="url18"></div><small>Код действует 10 минут. Сеанс длится до 4 часов. Отзыв закрывает новые запросы сразу, открытый экран проверяет доступ каждую минуту.</small></article>';
+ const q=document.createElement('article');q.id='requests18';q.style.marginTop='16px';out.prepend(q);pending18();
+ const url=raw.viewerUrl;
+ if(url){
+ const a=document.createElement('a');a.textContent='Открыть страницу входа';a.href=url;a.target='_blank';a.rel='noopener';
+ const copy=document.createElement('button');copy.className='active';copy.textContent='Скопировать ссылку';copy.onclick=async()=>{try{await navigator.clipboard.writeText(url);copy.textContent='Скопировано'}catch(e){prompt('Ссылка для наблюдателя',url)}};
+ $('url18').append(a,' ',copy)
+ }else {
+ const setup=document.createElement('button');setup.textContent='Подключить страницу входа';
+ setup.onclick=()=>{const v=prompt('URL отдельного развёртывания наблюдателей');if(v)google.script.run.withFailureHandler(e=>alert(e.message)).withSuccessHandler(u=>{raw.viewerUrl=u;if(tab===-2)showAccess18()}).configureViewer(v.trim())};
+ $('url18').append(setup)
+ }
+ function update(email,add){
+ if(!add&&!confirm('Отозвать доступ для '+email+'?'))return;
+ const note=$('notice18');note.textContent='Сохраняю…';
+ out.querySelectorAll('button').forEach(b=>b.disabled=true);
+ google.script.run.withFailureHandler(e=>{if(note.isConnected){note.textContent=e.message;out.querySelectorAll('button').forEach(b=>b.disabled=false)}}).withSuccessHandler(list=>{
+ raw.viewers=list.viewers;raw.pending=list.pending;renderRail();if(note.isConnected){showAccess18();$('notice18').textContent=add?'Доступ к просмотру открыт':'Доступ отозван'}
+ }).manageViewer(email,add)
+ }
+ $('invite18').onsubmit=e=>{e.preventDefault();update($('email18').value,true)};
+ if(!raw.viewers.length)$('list18').textContent='Пока доступ есть только у тебя.';
+ raw.viewers.forEach(mail=>{
+ const line=document.createElement('div'),b=document.createElement('button');
+ line.className='line';line.style.overflowWrap='anywhere';line.textContent=mail+' · Только просмотр';b.textContent='Отозвать';b.onclick=()=>update(mail,false);line.append(b);$('list18').append(line)
+ })
+}
+function refresh18(){
+ if(viewer18||!raw.viewers||document.hidden)return;
+ google.script.run.withFailureHandler(()=>{}).withSuccessHandler(rows=>{
+ if(JSON.stringify(rows)!==JSON.stringify(raw.pending)){raw.pending=rows;renderRail();if(tab===-2)pending18()}
+ }).listRequests()
+}
+function pending18(){
+ const parent=$('requests18');if(!parent)return;
+ parent.replaceChildren();
+ const h=document.createElement('h2');h.textContent='Заявки · '+raw.pending.length;parent.append(h);
+ if(!raw.pending.length)parent.append('Новых заявок нет');
+ for(const r of raw.pending){
+ const line=document.createElement('div');line.className='tools';
+ const who=document.createElement('div');who.style.cssText='flex:1;min-width:170px;overflow-wrap:anywhere';
+ who.textContent=r.name+' · '+r.email;
+ const info=document.createElement('small');info.style.display='block';info.textContent=new Date(r.date).toLocaleString('ru-RU')+' · Почта проверяется при входе';who.append(info);
+ line.append(who);
+ for(const allow of [true,false]){
+ const b=document.createElement('button');b.textContent=allow?'Дать просмотр':'Отклонить';if(allow)b.className='active';
+ b.onclick=()=>{
+ if(!confirm((allow?'Разрешить просмотр всех разделов, включая лиды и расходы, для ':'Отклонить заявку ')+r.email+'?'))return;
+ line.querySelectorAll('button').forEach(x=>x.disabled=true);
+ google.script.run.withFailureHandler(e=>{line.querySelectorAll('button').forEach(x=>x.disabled=false);alert(e.message)}).withSuccessHandler(data=>{
+ raw.viewers=data.viewers;raw.pending=data.pending;renderRail();if(tab===-2)showAccess18()
+ }).manageViewer(r.email,allow,r.id)
+ };line.append(b)
+ }
+ parent.append(line)
+ }
+}
+if(!viewer18&&raw.viewers){setInterval(refresh18,60000);window.addEventListener('focus',refresh18)}
+
 function visit(t,s){
  closeRail();
  if(t===-1&&!$('pm').value)$('pm').value=$('finish').value.slice(0,7);
@@ -793,6 +863,7 @@ function renderRail(){
  ['Аналитика',['Трафик',2,0,'M3 3V21H22M7 15L11 10L15 13L21 5'],['Яндекс Метрика',2,1,'M4 20V12M10 20V4M16 20V8M22 20V16'],['Яндекс Директ',2,2,'M3 3L21 10L14 13L11 21Z'],['ВК Реклама',2,3,'M3 9H8L20 4V19L8 14H3ZM8 14L10 21H6L4 14']],
  ['Контент',['Материалы',5,0,'M4 3H20V21H4ZM8 8H16M8 12H16M8 16H12'],['План публикаций',5,7,'M3 5H21V21H3ZM3 10H21M8 3V7M16 3V7'],['Проверка',5,8,'M4 3H20V21H4ZM7 12L11 16L17 9'],['Сайт',4,0,'M2 4H22V20H2ZM2 9H22M6 6.5H7']]
  ];
+ if(!viewer18&&raw.viewers)groups.push(['Управление',['Доступы'+(raw.pending.length?' · '+raw.pending.length:''),-2,0,'M12 2L21 6V12Q21 18 12 22Q3 18 3 12V6ZM8 12L11 15L16 9']]);
  $('links').innerHTML=groups.map(([g,...items])=>'<nav aria-label="'+g+'"><h3>'+g+'</h3>'+items.map(([name,t,s,path])=>{
  const active=t===tab&&s===(t===2?trafficTab:t===5&&ci>=7?ci:0);
  return '<button title="'+name+'" aria-label="'+name+'" '+(active?'class="active" aria-current="page"':'')+' onclick="visit('+t+','+s+')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+path+'"/></svg><span>'+name+'</span></button>'
@@ -800,9 +871,10 @@ function renderRail(){
 }
 function draw(){
  const planning=tab===-1;
- document.querySelector('.filters').style.display=planning?'none':'';
+ document.querySelector('.filters').style.display=planning||tab===-2?'none':'';
  $('plans17').hidden=!planning;
  $('content').hidden=planning;
+ if(tab===-2&&!viewer18){$('title').textContent='Доступы';renderRail();showAccess18();refresh18();return}
  if(planning){$('title').textContent='План месяца';renderRail();if(!$('plans17').dataset.loaded)loadPlan();return}
  $('title').textContent=tab?tabs[tab]:'Маркетинг';
  renderRail();
